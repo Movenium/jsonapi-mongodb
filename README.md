@@ -41,6 +41,7 @@ const apiClass = require('@movenium/jsonapi-mongodb/api')
 module.exports.handler = async (event) => {
   const api = new apiClass(mongodb_url, database_name, {
     public_key: <public key to check jwt token>,
+    public_key2: <optional second public key, tried only when the signature does not match public_key>,
     authorizer: "partnerid",
     createHistory: true
   })
