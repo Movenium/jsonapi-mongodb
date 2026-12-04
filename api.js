@@ -56,7 +56,7 @@ class api {
             throw new ResponseError(e.message, 401)
         }
 
-        if (this.claims.tokentype && this.claims.tokentype === "refresh") throw new ResponseError("Cannot authorize with refresh token", 401)
+        if (tools.isRefreshToken(this.claims)) throw new ResponseError("Cannot authorize with refresh token", 401)
     }
 
     getAuthorizer() {
