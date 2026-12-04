@@ -1,7 +1,7 @@
 'use strict';
 var mongo = require('mongodb');
 var tools = require("./tools")
-var jwt = require('jsonwebtoken')
+var verifyToken = require('./verifyToken')
 var TokenExpiredError = require('jsonwebtoken/lib/TokenExpiredError')
 var moment = require('moment')
 var serverlessCom = require('./serverless')
@@ -45,12 +45,7 @@ class api {
         if (typeof this.params.token === "undefined" && this.params.fullaccess) return
 
         try {
-            try {
-                this.claims = jwt.verify(this.params.token, this.params.public_key)
-            } catch(err) {
-                if(!this.params?.public_key2) throw err;
-                this.claims = jwt.verify(this.params.token, this.params.public_key2)
-            }
+            this.claims = verifyToken(this.params.token, this.params.public_key, this.params.public_key2)
         }
         catch (e) {
             throw new ResponseError(e.message, 401)
