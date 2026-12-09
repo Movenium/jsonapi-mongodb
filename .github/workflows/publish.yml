@@ -39,6 +39,9 @@ jobs:
 
             - name: Install dependencies
               run: yarn install --frozen-lockfile
+              env:
+                  # setup-node writes ${NODE_AUTH_TOKEN} into .npmrc, and yarn 1 aborts when it is unset.
+                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Run tests
               run: yarn test
