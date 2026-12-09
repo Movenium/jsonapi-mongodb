@@ -18,6 +18,9 @@ concurrency:
 jobs:
     publish:
         runs-on: ubuntu-26.04
+        env:
+            # setup-node writes ${NODE_AUTH_TOKEN} into .npmrc, and every yarn 1 command aborts when it is unset.
+            NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         steps:
             - name: Check out repository code
               uses: actions/checkout@v7
@@ -39,9 +42,6 @@ jobs:
 
             - name: Install dependencies
               run: yarn install --frozen-lockfile
-              env:
-                  # setup-node writes ${NODE_AUTH_TOKEN} into .npmrc, and yarn 1 aborts when it is unset.
-                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Run tests
               run: yarn test
@@ -50,4 +50,3 @@ jobs:
               run: npm publish --tag "$DIST_TAG"
               env:
                   DIST_TAG: ${{ github.event.release.prerelease && 'alpha' || 'latest' }}
-                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
