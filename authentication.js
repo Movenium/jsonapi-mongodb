@@ -1,5 +1,6 @@
 
 var jwt = require('jsonwebtoken');
+var verifyToken = require('./verifyToken');
 const bcrypt = require('bcrypt');
 const tools = require('./tools');
 
@@ -17,13 +18,7 @@ class authentication {
         let user, scopes
 
         if (body.grant_type === "refresh_token") {
-            let claims = null;
-            try {
-                claims = jwt.verify(body.refresh_token, this.params.public_key)
-            } catch(err) {
-                if(!this.params?.public_key2) throw err;
-                claims = jwt.verify(body.refresh_token, this.params.public_key2)
-            }
+            const claims = verifyToken(body.refresh_token, this.params.public_key, this.params.public_key2)
 
             if (claims.tokentype && claims.tokentype !== "refresh") throw new Error("Cannot refresh with token type: " + claims.tokentype)
         
