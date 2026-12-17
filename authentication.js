@@ -25,7 +25,9 @@ class authentication {
                 claims = jwt.verify(body.refresh_token, this.params.public_key2)
             }
 
-            if (claims.tokentype && claims.tokentype !== "refresh") throw new Error("Cannot refresh with token type: " + claims.tokentype)
+            // Both claim names must agree: a token that sets either one to another value is not a refresh token.
+            const contradicts = (value) => value !== undefined && value !== "refresh"
+            if (!tools.isRefreshToken(claims) || contradicts(claims.type) || contradicts(claims.tokentype)) return {statusCode: 400, body: JSON.stringify({error: "refresh failed"})}
         
             scopes = claims.scope
 

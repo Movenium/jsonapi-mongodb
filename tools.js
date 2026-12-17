@@ -149,3 +149,9 @@ module.exports.parseQuery = function(queryString) {
     }
     return query;
 }
+
+// Refresh tokens are marked with `type: "refresh"` (collector-4.0 and authentication.js).
+// `tokentype` is the claim name this library used to check; keep honouring it.
+module.exports.isRefreshToken = function(claims) {
+    return claims.type === "refresh" || claims.tokentype === "refresh"
+}
